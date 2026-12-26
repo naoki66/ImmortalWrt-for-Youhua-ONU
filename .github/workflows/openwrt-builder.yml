@@ -519,6 +519,18 @@ jobs:
           echo "✅ 多机型模式（all）：MULTI_PROFILE=y"
         fi
 
+    - name: 写入固件版本
+      run: |
+        cd openwrt
+        # 必须在 make defconfig 之后执行，否则版本字段会被默认值覆盖。
+        # 脚本会写入 CONFIG_VERSION_* / CONFIG_EXTRA_IMAGE_NAME，并在内核配置变化时
+        # 清理 build_dir 下陈旧的外部内核模块。
+        bash scripts/set-build-version.sh .config
+        echo "--- 版本相关配置 ---"
+        grep -E '^CONFIG_(IMAGEOPT|EXTRA_IMAGE_NAME|VERSIONOPT|VERSION_DIST|VERSION_PRODUCT|VERSION_NUMBER|VERSION_CODE|VERSION_FILENAMES|VERSION_CODE_FILENAMES)=|^# CONFIG_VERSION_(CODE_)?FILENAMES is not set' .config
+        grep -q '^CONFIG_VERSION_DIST="' .config
+        grep -q '^CONFIG_VERSION_NUMBER="' .config
+
     # =========================================================
     # 关键包校验
     #
