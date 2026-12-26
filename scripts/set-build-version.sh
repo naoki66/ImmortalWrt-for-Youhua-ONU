@@ -11,7 +11,7 @@
 # 三段的开关分别是 CONFIG_VERSION_FILENAMES / CONFIG_VERSION_CODE_FILENAMES / CONFIG_EXTRA_IMAGE_NAME。
 # 默认 VERSION_NUMBER=构建日期(YYYYMMDD)、VERSION_CODE=短 commit，
 # 两者都进文件名（immortalwrt-20261225-e06d4359-taurus-generic-...），
-# 而 DISTRIB_DESCRIPTION 显示为 "ImmortalWrt <设备型号> 20261225 e06d4359"，短且不重复。
+# 而 DISTRIB_DESCRIPTION 显示为 "ImmortalWrt <设备型号> 20261225 naoki66 e06d4359"，短且不重复。
 #
 # 设备型号（用于发行版名、设备产品与默认主机名）识别顺序：
 #   1. 环境变量 VERSION_DIST / VERSION_PRODUCT / DEVICE_HOSTNAME 可分别覆盖
@@ -155,7 +155,7 @@ fi
 repo_commit="${repo_commit:-unknown}"
 
 # VERSION_NUMBER 只放日期、VERSION_CODE 只放短 commit：
-# DISTRIB_DESCRIPTION 为 "ImmortalWrt <设备型号> 20261225 e06d4359"，
+# DISTRIB_DESCRIPTION 为 "ImmortalWrt <设备型号> 20261225 naoki66 e06d4359"，
 # 固件文件名因 VERSION_CODE_FILENAMES=y 仍是 immortalwrt-20261225-e06d4359-...
 version_number="${VERSION_NUMBER:-${build_date}}"
 version_code="${VERSION_CODE:-${repo_commit}}"
