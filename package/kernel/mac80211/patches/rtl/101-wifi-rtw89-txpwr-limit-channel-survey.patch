@@ -183,18 +183,18 @@ index aade5c5..1df734d 100644
  }
  
  static int rtw89_ops_start_ap(struct ieee80211_hw *hw,
-@@ -831,6 +844,7 @@ static int rtw89_ops_start_ap(struct ieee80211_hw *hw,
- 	rtw89_fw_h2c_role_maintain(rtwdev, rtwvif_link, NULL, RTW89_ROLE_TYPE_CHANGE);
- 	rtw89_fw_h2c_join_info(rtwdev, rtwvif_link, NULL, true);
- 	rtw89_fw_h2c_cam(rtwdev, rtwvif_link, NULL, NULL, RTW89_ROLE_TYPE_CHANGE);
+@@ -876,6 +889,7 @@ static int rtw89_ops_start_ap(struct ieee80211_hw *hw,
+ 	if (ret)
+ 		return ret;
+ 
 +	rtw89_core_recalc_txpwr(rtwdev);
  	rtw89_chip_rfk_channel(rtwdev, rtwvif_link);
  
  	if (RTW89_CHK_FW_FEATURE(NOTIFY_AP_INFO, &rtwdev->fw)) {
-@@ -868,6 +882,7 @@ void rtw89_ops_stop_ap(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 	rtw89_mac_stop_ap(rtwdev, rtwvif_link);
- 	rtw89_chip_h2c_assoc_cmac_tbl(rtwdev, rtwvif_link, NULL);
+@@ -919,6 +933,7 @@ void rtw89_ops_stop_ap(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
  	rtw89_fw_h2c_join_info(rtwdev, rtwvif_link, NULL, true);
+ 
+ 	rtw89_reg_6ghz_recalc(rtwdev, rtwvif_link, false);
 +	rtw89_core_recalc_txpwr(rtwdev);
  }
  

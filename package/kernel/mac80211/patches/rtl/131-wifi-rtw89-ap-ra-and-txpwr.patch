@@ -71,9 +71,9 @@ Index: backports-7.2/drivers/net/wireless/realtek/rtw89/core.h
 +	u8 vht_bf_cap:1;
 +	u8 he_bf_cap:1;
 +	u8 stbc_cap_160m:1;
- };
  
- #define RTW89_PPDU_MAC_INFO_USR_SIZE 4
+ 	/* keep driver helpers below in group (not cleared by rtw89_phy_ra_sta_update()) */
+ 	struct_group(helpers,
 @@ -8126,6 +8129,13 @@ static inline bool rtw89_is_ap_fw(struct
  	return rtwdev->variant && rtwdev->variant->ap_fw;
  }
